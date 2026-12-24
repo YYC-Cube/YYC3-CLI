@@ -10,7 +10,10 @@ jobs:
     steps:
       - uses: dependabot/fetch-metadata@v2
         id: meta
-      - if: contains(fromJSON(steps.meta.outputs.update_type), 'version-update:semver-patch') || contains(fromJSON(steps.meta.outputs.update_type), 'version-update:semver-minor')
+      # fetch-metadata v2 emits hyphenated `update-type`; it is a plain string (not JSON).
+      - if: >-
+          contains(steps.meta.outputs.update-type, 'version-update:semver-patch') ||
+          contains(steps.meta.outputs.update-type, 'version-update:semver-minor')
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
