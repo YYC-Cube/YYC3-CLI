@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="Public/Family-001.png" alt="YYC³ Family" width="100%" style="max-width: 896px; border-radius: 12px;" />
+  <img src="Public/yyc3-family.png" alt="YYC³ Family" width="100%" style="max-width: 896px; border-radius: 12px;" />
 </div>
 
 <br/>
@@ -19,6 +19,22 @@
 <div align="center">
 
 # YYC³-CLI — 智能应用全文档架构生成引擎
+<!-- yyc3:standard-badges -->
+<p align="center">
+  <a href="https://github.com/YYC-Cube/YYC3-CLI/actions/workflows/ci-cd-pipeline.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-CLI/ci-cd-pipeline.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CLI/actions/workflows/deploy-pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/YYC-Cube/YYC3-CLI/deploy-pages.yml?branch=main&style=flat-square&label=Pages" alt="Pages"></a>
+  <a href="https://cli.yyc3.top"><img src="https://img.shields.io/badge/site-cli.yyc3.top-00d4ff?style=flat-square&logo=githubpages&logoColor=white" alt="Live Site"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CLI"><img src="https://img.shields.io/github/last-commit/YYC-Cube/YYC3-CLI?style=flat-square" alt="Last Commit"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CLI"><img src="https://img.shields.io/github/languages/top/YYC-Cube/YYC3-CLI?style=flat-square" alt="Top Language"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-CLI"><img src="https://img.shields.io/github/repo-size/YYC-Cube/YYC3-CLI?style=flat-square" alt="Repo Size"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/version-v2.1.0-blue?style=flat-square" alt="Version"></a>
+  <img src="https://img.shields.io/badge/Node.js%2022-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-orange?style=flat-square" alt="Contributing"></a>
+  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/code_of_conduct-v2.1-red?style=flat-square" alt="Code of Conduct"></a>
+  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-blueviolet?style=flat-square" alt="Security"></a>
+</p>
+
 
 > **_YanYuCloudCube_**
 >
@@ -527,3 +543,41 @@ chore(scope):   构建/工具
 **五高 · 五标 · 五化 · 五维** — 驱动的智能应用开发范式
 
 </div>
+
+<!-- yyc3:architecture -->
+## 🧭 图标可视化架构
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│  ⌨️ 命令入口        bin/yyc3-cli.js · 参数解析与命令路由         │
+├──────────────────────────────────────────────────────────────┤
+│  🧰 能力模块        lib/ · 脚手架 / 服务 / i18n / 运维命令       │
+├──────────────────────────────────────────────────────────────┤
+│  🧪 质量与安全      jest tests · CLI/CD pipeline · gitleaks     │
+├──────────────────────────────────────────────────────────────┤
+│  📦 分发与门户      npm publish · GitHub Release · Pages 门户     │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **入口**：`bin/yyc3-cli.js`。
+- **模块**：`lib/` 命令实现，`tests/` 4 个 Jest 套件。
+- **发布**：npm 包 + GitHub Release + `cli.yyc3.top` 门户。
+
+<!-- yyc3:dev-docs -->
+## 📚 开发文档
+
+| 文档 | 说明 |
+| --- | --- |
+| [00-项目现状审核报告](docs/yyc3-top-20261224/00-项目现状审核报告.md) | 基线、文档/CI/安全现状审核 |
+| [01-任务规划与节点目标](docs/yyc3-top-20261224/01-任务规划与节点目标.md) | 目标、节点与验收标准 |
+| [02-执行日志与进度跟踪](docs/yyc3-top-20261224/02-执行日志与进度跟踪.md) | 实施记录与验证证据 |
+| [03-总结文档与状态同步](docs/yyc3-top-20261224/03-总结文档与状态同步.md) | 交付总结、残留与交接 |
+
+社区规范：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全政策](SECURITY.md) · [许可证](LICENSE)
+
+---
+
+> ***YanYuCloudCube***
+> *言启象限 | 语枢未来*
+> *Words Initiate Quadrants, Language Serves as Core for Future*
+> *万象归元于云枢 | 深栈智启新纪元*
