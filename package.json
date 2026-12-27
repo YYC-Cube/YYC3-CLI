@@ -29,7 +29,7 @@
     "figlet": "^1.12.0",
     "glob": "^14.0.3",
     "inquirer": "^8.2.6",
-    "ora": "^5.4.1",
+    "ora": "^10.0.0",
     "winston": "^3.11.0"
   },
   "devDependencies": {
