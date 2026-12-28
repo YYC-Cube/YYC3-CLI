@@ -37,10 +37,10 @@ jobs:
 
     steps:
     - name: 检出代码
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
     - name: 设置Node.js环境
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
         node-version: '22'
         cache: 'npm'
@@ -48,7 +48,7 @@ jobs:
 
     - name: 安装依赖
       working-directory: ./packages/yyc3-cli
-      run: npm ci
+      run: npm ci --registry=https://registry.npmmirror.com
 
     - name: 代码风格检查 (ESLint)
       working-directory: ./packages/yyc3-cli
@@ -84,16 +84,16 @@ jobs:
 
     steps:
     - name: 检出代码
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
     - name: 设置Node.js环境
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
         node-version: '22'
 
     - name: 安装依赖
       working-directory: ./packages/yyc3-cli
-      run: npm ci
+      run: npm ci --registry=https://registry.npmmirror.com
 
     - name: 运行单元测试
       working-directory: ./packages/yyc3-cli
@@ -130,15 +130,15 @@ jobs:
 
     steps:
     - name: 检出代码
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
     - name: 设置Node.js环境
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
         node-version: '22'
 
     - name: 安装依赖
-      run: npm ci
+      run: npm ci --registry=https://registry.npmmirror.com
 
     - name: 构建 CLI 工具（语法门 + 根构建）
       run: |
@@ -157,7 +157,16 @@ jobs:
         echo "打包完成"
 
     - name: 上传构建制品
-      uses: actions/upload-artifact@v4
+      if: github.server_url == 'https://github.com'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: yyc3-cli-dist
+        path: dist/
+        retention-days: 7
+    # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
+    - name: 上传构建制品 (Gitea)
+      if: github.server_url != 'https://github.com'
+      uses: ChristopherHX/gitea-upload-artifact@81f940d004763f986ba3582c007fd842dd5cb0d7
       with:
         name: yyc3-cli-dist
         path: dist/
@@ -180,7 +189,14 @@ jobs:
 
     steps:
     - name: 下载构建制品
-      uses: actions/download-artifact@v4
+      if: github.server_url == 'https://github.com'
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: yyc3-cli-dist
+    # 产物按平台分流：官方 @v4 把非 github.com 的服务端判为 GHES 并直接报错；不能用 @v3（GitHub 在任务启动前就拒绝引用 @v3 的工作流）
+    - name: 下载构建制品 (Gitea)
+      if: github.server_url != 'https://github.com'
+      uses: ChristopherHX/gitea-download-artifact@75635f32b4c1c41c4b3d64e8f85210112ed4c9c7
       with:
         name: yyc3-cli-dist
 
